@@ -1,0 +1,17 @@
+services:
+  cointracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cointracker
+    restart: unless-stopped
+    environment:
+      BOT_TOKEN: ${BOT_TOKEN:?BOT_TOKEN is required}
+      DB_REGISTRY_PATH: ${DB_REGISTRY_PATH:-data/registry.db}
+      USER_DB_DIR: ${USER_DB_DIR:-data/users}
+      TZ: ${TZ:-Europe/Moscow}
+    volumes:
+      - cointracker-data:/app/data
+
+volumes:
+  cointracker-data:
