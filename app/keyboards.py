@@ -1,14 +1,23 @@
 from __future__ import annotations
 
-from aiogram.types import InlineKeyboardMarkup, KeyboardButton, ReplyKeyboardMarkup
+from aiogram.types import (
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    KeyboardButton,
+    ReplyKeyboardMarkup,
+)
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
 from app.constants import (
     CALLBACK_DELETE_CATEGORY,
+    CALLBACK_DELETE_CATEGORY_CANCEL,
     CALLBACK_DELETE_EXPENSE,
     CALLBACK_DELETE_EXPENSE_CANCEL,
+    CALLBACK_EXPENSE_CATEGORY_CANCEL,
     CALLBACK_EXPENSE_CATEGORY,
+    CALLBACK_PICK_MONTH_CANCEL,
     CALLBACK_PICK_MONTH,
+    CALLBACK_REPORT_CATEGORY_CANCEL,
     CALLBACK_REPORT_CATEGORY,
     MAIN_MENU_BUTTONS,
     MENU_CANCEL,
@@ -35,6 +44,9 @@ def expense_categories_keyboard(categories: list[dict], amount_minor: int) -> In
             callback_data=f"{CALLBACK_EXPENSE_CATEGORY}:{category['id']}:{amount_minor}",
         )
     builder.adjust(2)
+    builder.row(
+        InlineKeyboardButton(text="❌ Отмена", callback_data=CALLBACK_EXPENSE_CATEGORY_CANCEL)
+    )
     return builder.as_markup()
 
 
@@ -46,6 +58,9 @@ def delete_categories_keyboard(categories: list[dict]) -> InlineKeyboardMarkup:
             callback_data=f"{CALLBACK_DELETE_CATEGORY}:{category['id']}",
         )
     builder.adjust(2)
+    builder.row(
+        InlineKeyboardButton(text="❌ Отмена", callback_data=CALLBACK_DELETE_CATEGORY_CANCEL)
+    )
     return builder.as_markup()
 
 
@@ -66,6 +81,7 @@ def months_keyboard(months: list[tuple[str, str]]) -> InlineKeyboardMarkup:
     for ym, label in months:
         builder.button(text=label, callback_data=f"{CALLBACK_PICK_MONTH}:{ym}")
     builder.adjust(1)
+    builder.row(InlineKeyboardButton(text="❌ Отмена", callback_data=CALLBACK_PICK_MONTH_CANCEL))
     return builder.as_markup()
 
 
@@ -77,4 +93,7 @@ def report_categories_keyboard(categories: list[dict]) -> InlineKeyboardMarkup:
             callback_data=f"{CALLBACK_REPORT_CATEGORY}:{category['id']}",
         )
     builder.adjust(2)
+    builder.row(
+        InlineKeyboardButton(text="❌ Отмена", callback_data=CALLBACK_REPORT_CATEGORY_CANCEL)
+    )
     return builder.as_markup()

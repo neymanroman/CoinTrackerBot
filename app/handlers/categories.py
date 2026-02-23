@@ -6,6 +6,7 @@ from aiogram.types import CallbackQuery, Message
 
 from app.constants import (
     CALLBACK_DELETE_CATEGORY,
+    CALLBACK_DELETE_CATEGORY_CANCEL,
     MAIN_MENU_BUTTONS,
     MENU_ADD_CATEGORY,
     MENU_CANCEL,
@@ -135,3 +136,10 @@ async def delete_category_execute(callback: CallbackQuery) -> None:
             f"Категория «{name}» удалена.\n"
             "Все связанные траты перенесены в «Без категории»."
         )
+
+
+@router.callback_query(F.data == CALLBACK_DELETE_CATEGORY_CANCEL)
+async def delete_category_cancel(callback: CallbackQuery) -> None:
+    await callback.answer("Удаление категории отменено.")
+    if callback.message is not None:
+        await callback.message.edit_text("Удаление категории отменено.")

@@ -10,6 +10,7 @@ from aiogram.types import CallbackQuery, Message
 from app.constants import (
     CALLBACK_DELETE_EXPENSE,
     CALLBACK_DELETE_EXPENSE_CANCEL,
+    CALLBACK_EXPENSE_CATEGORY_CANCEL,
     CALLBACK_EXPENSE_CATEGORY,
     MENU_DELETE_EXPENSES,
 )
@@ -86,6 +87,13 @@ async def amount_category_selected(callback: CallbackQuery) -> None:
             f"Сохранено: {format_amount(amount_minor)}\n"
             f"Категория: {category['name']}"
         )
+
+
+@router.callback_query(F.data == CALLBACK_EXPENSE_CATEGORY_CANCEL)
+async def amount_category_cancel(callback: CallbackQuery) -> None:
+    await callback.answer("Добавление траты отменено.")
+    if callback.message is not None:
+        await callback.message.edit_text("Добавление траты отменено.")
 
 
 def _parse_expense_spent_at_local(spent_at: str, tz_name: str) -> datetime:

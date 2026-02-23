@@ -5,7 +5,9 @@ from aiogram.types import CallbackQuery, Message
 
 from app.constants import (
     CALLBACK_PICK_MONTH,
+    CALLBACK_PICK_MONTH_CANCEL,
     CALLBACK_REPORT_CATEGORY,
+    CALLBACK_REPORT_CATEGORY_CANCEL,
     MENU_REPORT_BY_CATEGORY,
     MENU_REPORT_CURRENT_MONTH,
     MENU_REPORT_SELECTED_MONTH,
@@ -73,6 +75,13 @@ async def report_selected_month_execute(callback: CallbackQuery) -> None:
         await _send_month_report(callback.message, callback.from_user.id, year, month)
 
 
+@router.callback_query(F.data == CALLBACK_PICK_MONTH_CANCEL)
+async def report_selected_month_cancel(callback: CallbackQuery) -> None:
+    await callback.answer("Выбор месяца отменен.")
+    if callback.message is not None:
+        await callback.message.edit_text("Выбор месяца отменен.")
+
+
 @router.message(F.text == MENU_REPORT_BY_CATEGORY)
 async def report_by_category_prompt(message: Message) -> None:
     if message.from_user is None:
@@ -122,3 +131,10 @@ async def report_by_category_execute(callback: CallbackQuery) -> None:
                 through_month=current_month,
             )
         )
+
+
+@router.callback_query(F.data == CALLBACK_REPORT_CATEGORY_CANCEL)
+async def report_by_category_cancel(callback: CallbackQuery) -> None:
+    await callback.answer("Выбор категории отменен.")
+    if callback.message is not None:
+        await callback.message.edit_text("Выбор категории отменен.")
